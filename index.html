@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroStart - База полезных туториалов по нейросетям</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>NeuroStart</h1>
+      <p>Полезные памятки по работе с нейросетями: от первых шагов до продвинутых сценариев</p>
+      <button id="themeToggleBtn" type="button" class="theme-btn">Темная тема</button>
+      <nav>
+        <a href="#about">О платформе</a>
+        <a href="#tutorials">Каталог</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="section">
+      <h2>О платформе</h2>
+      <p>
+        Здесь собраны практические инструкции, которые можно открыть, быстро прочитать и сразу применить.
+        Каждый туториал содержит шаги, готовый промпт и мини-чеклист.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <p class="stat-number" id="totalCount">0</p>
+          <p>Всего туториалов</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number" id="favoriteCount">0</p>
+          <p>В избранном</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-number" id="completedCount">0</p>
+          <p>Пройдено</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutorials" class="section">
+      <h2>Каталог туториалов</h2>
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Поиск по названию или теме...">
+        <select id="levelSelect">
+          <option value="all">Все уровни</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+        <select id="sortSelect">
+          <option value="default">Сортировка: по умолчанию</option>
+          <option value="ratingDesc">Сортировка: по рейтингу (высокий)</option>
+          <option value="ratingAsc">Сортировка: по рейтингу (низкий)</option>
+        </select>
+        <button id="favoritesToggle" type="button" class="secondary-btn">Только избранное</button>
+        <button id="randomTutorialBtn" type="button" class="secondary-btn">Случайный туториал</button>
+        <button id="clearFiltersBtn" type="button" class="secondary-btn">Сбросить фильтры</button>
+      </div>
+
+      <div id="tutorialList" class="cards"></div>
+      <p id="emptyState" class="empty-state" hidden>Ничего не найдено. Попробуйте изменить фильтры.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Обратная связь</h2>
+      <form id="feedbackForm" class="form">
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="email" id="email" placeholder="Ваш email" required>
+        <textarea id="message" rows="5" placeholder="Ваше сообщение" required></textarea>
+        <button type="submit">Отправить</button>
+      </form>
+      <p id="formStatus" class="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>NeuroStart, 2026</p>
+    </div>
+  </footer>
+
+  <div id="tutorialModal" class="modal" hidden>
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Памятка туториала</h2>
+        <button id="closeModalBtn" type="button" class="card-btn">Закрыть</button>
+      </div>
+      <div id="detailContent" class="detail-content">
+        <p>Выбери туториал из каталога, чтобы открыть полную памятку.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
